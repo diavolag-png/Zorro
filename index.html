@@ -1,0 +1,2188 @@
+<!DOCTYPE html>
+<!--
+  ═══════════════════════════════════════════════════════════════
+   ΣυγκολλητHelper · ZORRO CREW EDITION
+   ───────────────────────────────────────────────────────────────
+   Η εφαρμογή δημιουργήθηκε για αποκλειστική χρήση
+   της παρέας του Zorro.
+   Προσωπικό εργαλείο — δεν διανέμεται εμπορικά.
+  ═══════════════════════════════════════════════════════════════
+-->
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ΣυγκολλητHelper">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<title>ΣυγκολλητHelper · Zorro Crew</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0c;
+  --surface:#13131a;
+  --surface-2:#1a1a23;
+  --card:#1f1f29;
+  --border:#2a2a37;
+  --border-hi:#3a3a4a;
+  --text:#e8e8ed;
+  --muted:#7a7a8a;
+  --dim:#5a5a6a;
+  --arc:#ff6b1a;
+  --arc-glow:rgba(255,107,26,.18);
+  --arc-dim:#cc4f0e;
+  --safety:#ffc845;
+  --good:#4ade80;
+  --bad:#ef4444;
+  --info:#3b82f6;
+  --mixed:#a855f7;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{
+  height:100%;width:100%;background:var(--bg);color:var(--text);
+  font-family:'IBM Plex Sans',system-ui,sans-serif;
+  font-size:15px;line-height:1.5;
+  overscroll-behavior:none;
+  -webkit-font-smoothing:antialiased;
+}
+body{
+  display:flex;flex-direction:column;
+  background:
+    radial-gradient(circle at 20% 0%,rgba(255,107,26,.04),transparent 50%),
+    radial-gradient(circle at 80% 100%,rgba(255,200,69,.025),transparent 50%),
+    var(--bg);
+  background-attachment:fixed;
+}
+
+/* ═══════════ TOP BAR ═══════════ */
+#topbar{
+  position:sticky;top:0;left:0;right:0;
+  height:58px;z-index:100;
+  background:linear-gradient(180deg,rgba(10,10,12,.97),rgba(10,10,12,.85));
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 18px;
+  flex-shrink:0;
+}
+.brand{display:flex;align-items:center;gap:11px;}
+.brand-mark{
+  width:34px;height:34px;border-radius:8px;
+  background:linear-gradient(135deg,#1a1a23,#0a0a0c);
+  border:1px solid var(--border-hi);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.brand-mark::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 30% 30%,var(--arc-glow),transparent 60%);
+}
+.brand-mark svg{width:20px;height:20px;position:relative;z-index:1;}
+.brand-text{display:flex;flex-direction:column;line-height:1;}
+.brand-name{
+  font-family:'Oswald',sans-serif;font-weight:600;
+  font-size:18px;letter-spacing:.04em;color:var(--text);
+}
+.brand-sub{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:9px;color:var(--arc);
+  letter-spacing:.16em;text-transform:uppercase;margin-top:3px;
+  font-weight:600;
+}
+.brand-badge{
+  display:flex;align-items:center;gap:6px;
+  padding:5px 10px;border-radius:100px;
+  background:rgba(255,107,26,.08);
+  border:1px solid rgba(255,107,26,.25);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;color:var(--arc);letter-spacing:.1em;
+}
+.brand-badge::before{
+  content:'';width:6px;height:6px;border-radius:50%;
+  background:var(--arc);box-shadow:0 0 8px var(--arc);
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{50%{opacity:.4;}}
+
+/* ═══════════ MAIN ═══════════ */
+main{
+  flex:1;overflow-y:auto;
+  padding:0 0 84px 0;
+  -webkit-overflow-scrolling:touch;
+}
+.view{display:none;animation:fadeIn .25s ease;}
+.view.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+.section{padding:18px 16px 4px;}
+.section-title{
+  font-family:'Oswald',sans-serif;font-weight:500;
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:10px;
+  display:flex;align-items:center;gap:8px;
+}
+.section-title::before{
+  content:'';width:18px;height:1px;background:var(--arc);
+}
+
+/* ═══════════ CALCULATOR ═══════════ */
+.method-tabs{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  padding:14px 16px 0;
+}
+.method-tab{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px 6px 12px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  cursor:pointer;transition:all .2s;
+  position:relative;overflow:hidden;
+}
+.method-tab.active{
+  background:linear-gradient(180deg,rgba(255,107,26,.12),rgba(255,107,26,.04));
+  border-color:var(--arc);
+}
+.method-tab.active::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--arc);box-shadow:0 0 12px var(--arc);
+}
+.method-tab svg{width:24px;height:24px;color:var(--muted);transition:color .2s;}
+.method-tab.active svg{color:var(--arc);}
+.method-tab .m-name{
+  font-family:'Oswald',sans-serif;font-weight:600;
+  font-size:13px;letter-spacing:.05em;color:var(--text);
+}
+.method-tab .m-sub{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:9px;color:var(--dim);letter-spacing:.06em;
+}
+
+.card{
+  margin:0 16px 14px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+}
+.card-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:14px;
+}
+.card-label{
+  font-family:'Oswald',sans-serif;font-weight:500;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);
+}
+.card-value{
+  font-family:'IBM Plex Mono',monospace;font-weight:600;
+  font-size:13px;color:var(--text);
+}
+
+/* Material toggle - 3 columns now */
+.mat-toggle{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:10px;padding:3px;
+}
+.mat-btn{
+  background:transparent;border:none;color:var(--muted);
+  padding:11px 4px;border-radius:8px;cursor:pointer;
+  font-family:'IBM Plex Sans',sans-serif;font-weight:600;
+  font-size:11px;letter-spacing:0;
+  transition:all .2s;white-space:nowrap;
+}
+.mat-btn.active{
+  background:var(--card);color:var(--text);
+  box-shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 2px 8px rgba(0,0,0,.3);
+}
+.mat-btn[data-mat="mixed"].active{color:var(--mixed);}
+
+/* Thickness slider */
+.thick-row{
+  display:flex;align-items:baseline;justify-content:space-between;
+  margin-bottom:10px;
+}
+.thick-val{
+  font-family:'IBM Plex Mono',monospace;font-weight:600;
+  font-size:28px;color:var(--arc);letter-spacing:-.02em;
+}
+.thick-unit{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:13px;color:var(--muted);margin-left:4px;
+}
+.slider-wrap{
+  position:relative;height:32px;
+  display:flex;align-items:center;
+}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;
+  width:100%;height:6px;background:transparent;
+  position:relative;z-index:2;
+}
+input[type=range]::-webkit-slider-runnable-track{
+  height:6px;background:var(--surface-2);border-radius:100px;
+  border:1px solid var(--border);
+}
+input[type=range]::-moz-range-track{
+  height:6px;background:var(--surface-2);border-radius:100px;
+  border:1px solid var(--border);
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  width:24px;height:24px;border-radius:50%;
+  background:linear-gradient(135deg,#ff8a45,#ff6b1a);
+  border:2px solid var(--bg);
+  box-shadow:0 0 0 1px var(--arc),0 0 12px var(--arc-glow);
+  margin-top:-10px;cursor:pointer;
+}
+input[type=range]::-moz-range-thumb{
+  width:24px;height:24px;border-radius:50%;
+  background:linear-gradient(135deg,#ff8a45,#ff6b1a);
+  border:2px solid var(--bg);
+  box-shadow:0 0 0 1px var(--arc),0 0 12px var(--arc-glow);
+  cursor:pointer;
+}
+.slider-marks{
+  display:flex;justify-content:space-between;
+  font-family:'IBM Plex Mono',monospace;font-size:10px;
+  color:var(--dim);margin-top:6px;letter-spacing:.04em;
+}
+
+/* Chip selectors */
+.chips{
+  display:flex;flex-wrap:wrap;gap:7px;
+}
+.chip{
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  color:var(--muted);
+  padding:9px 13px;border-radius:8px;
+  font-family:'IBM Plex Mono',monospace;font-weight:500;
+  font-size:12px;letter-spacing:.04em;
+  cursor:pointer;transition:all .15s;
+  white-space:nowrap;
+}
+.chip.active{
+  background:rgba(255,107,26,.1);
+  border-color:var(--arc);
+  color:var(--arc);
+}
+.chip:active{transform:scale(.96);}
+
+/* ═══════════ RESULTS ═══════════ */
+.result-card{
+  margin:4px 16px 16px;
+  background:linear-gradient(180deg,rgba(255,107,26,.05),transparent),var(--card);
+  border:1px solid var(--border-hi);
+  border-radius:14px;padding:18px 16px;
+  position:relative;overflow:hidden;
+}
+.result-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--arc),transparent);
+}
+.result-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:16px;padding-bottom:12px;
+  border-bottom:1px dashed var(--border);
+}
+.result-title{
+  font-family:'Oswald',sans-serif;font-weight:600;
+  font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--text);display:flex;align-items:center;gap:8px;
+}
+.result-title::before{
+  content:'';width:8px;height:8px;border-radius:50%;
+  background:var(--arc);box-shadow:0 0 10px var(--arc);
+}
+.result-stamp{
+  font-family:'IBM Plex Mono',monospace;font-size:9.5px;
+  color:var(--muted);letter-spacing:.08em;
+}
+
+.metric{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 0;border-bottom:1px solid var(--border);
+}
+.metric:last-child{border-bottom:none;}
+.metric-label{
+  font-family:'Oswald',sans-serif;font-weight:400;
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);
+}
+.metric-value{
+  font-family:'IBM Plex Mono',monospace;font-weight:600;
+  font-size:18px;color:var(--text);letter-spacing:-.01em;
+  display:flex;align-items:baseline;gap:5px;
+}
+.metric-unit{
+  font-size:11px;color:var(--muted);font-weight:400;
+  letter-spacing:.06em;
+}
+.metric-value.big{font-size:24px;color:var(--arc);}
+.metric-value.pol{font-size:15px;}
+.pol-tag{
+  background:rgba(59,130,246,.12);
+  color:var(--info);
+  padding:3px 8px;border-radius:6px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;font-weight:600;letter-spacing:.06em;
+  border:1px solid rgba(59,130,246,.25);
+}
+.pol-tag.dcp{background:rgba(255,107,26,.12);color:var(--arc);border-color:rgba(255,107,26,.3);}
+.pol-tag.dcn{background:rgba(74,222,128,.1);color:var(--good);border-color:rgba(74,222,128,.25);}
+.pol-tag.ac{background:rgba(255,200,69,.1);color:var(--safety);border-color:rgba(255,200,69,.25);}
+
+.result-note{
+  margin-top:12px;padding:10px 12px;
+  background:var(--surface-2);
+  border-left:2px solid var(--safety);
+  border-radius:4px;
+  font-size:12px;color:var(--muted);line-height:1.5;
+}
+.result-note b{color:var(--text);font-weight:600;}
+
+/* ═══════════ POLARITY TABLE ═══════════ */
+.pol-table{
+  margin:0 16px 14px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+}
+.pol-row{
+  display:grid;grid-template-columns:78px 1fr 1fr;
+  border-bottom:1px solid var(--border);
+}
+.pol-row:last-child{border-bottom:none;}
+.pol-row.head{background:var(--surface-2);}
+.pol-row.head .pol-cell{
+  font-family:'Oswald',sans-serif;font-size:10px;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);font-weight:500;
+}
+.pol-cell{
+  padding:13px 9px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;color:var(--text);
+  display:flex;flex-direction:column;gap:5px;
+  border-right:1px solid var(--border);
+}
+.pol-cell:last-child{border-right:none;}
+.pol-cell.method{
+  font-family:'Oswald',sans-serif;font-weight:600;
+  font-size:13px;letter-spacing:.05em;
+  background:var(--surface-2);
+  align-items:flex-start;justify-content:center;
+}
+
+/* ═══════════ ELECTRODE LIBRARY ═══════════ */
+.elec-card{
+  margin:0 16px 12px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;padding:14px 15px;
+  position:relative;
+}
+.elec-card.featured{
+  border-color:var(--border-hi);
+  background:linear-gradient(180deg,rgba(255,107,26,.04),transparent),var(--card);
+}
+.elec-card.featured-mixed{
+  border-color:rgba(168,85,247,.35);
+  background:linear-gradient(180deg,rgba(168,85,247,.06),transparent),var(--card);
+}
+.elec-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:8px;flex-wrap:wrap;gap:6px;
+}
+.elec-code{
+  font-family:'Oswald',sans-serif;font-weight:700;
+  font-size:18px;letter-spacing:.06em;color:var(--text);
+}
+.elec-tag{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;letter-spacing:.08em;
+  padding:3px 8px;border-radius:5px;
+  background:var(--surface-2);color:var(--muted);
+  border:1px solid var(--border);
+}
+.elec-tag.carb{background:rgba(255,107,26,.08);color:var(--arc);border-color:rgba(255,107,26,.25);}
+.elec-tag.inox{background:rgba(74,222,128,.08);color:var(--good);border-color:rgba(74,222,128,.25);}
+.elec-tag.mix{background:rgba(168,85,247,.1);color:var(--mixed);border-color:rgba(168,85,247,.3);}
+.elec-desc{
+  font-size:13px;color:var(--text);line-height:1.5;
+  margin-bottom:9px;
+}
+.elec-meta{
+  display:flex;flex-wrap:wrap;gap:14px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;color:var(--muted);
+}
+.elec-meta b{color:var(--text);font-weight:500;}
+
+/* ═══════════ SYMBOLS ═══════════ */
+.sym-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  padding:0 16px 14px;
+}
+.sym-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;padding:14px;
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;
+}
+.sym-glyph{
+  width:64px;height:64px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:10px;
+}
+.sym-glyph svg{width:100%;height:100%;color:var(--text);}
+.sym-name{
+  font-family:'Oswald',sans-serif;font-weight:500;
+  font-size:13px;letter-spacing:.04em;
+  color:var(--text);margin-bottom:3px;
+}
+.sym-desc{
+  font-size:10px;color:var(--muted);line-height:1.4;
+  font-family:'IBM Plex Mono',monospace;letter-spacing:.02em;
+}
+
+/* ═══════════ TROUBLESHOOTING ═══════════ */
+.trouble-card{
+  margin:0 16px 10px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+}
+.trouble-q{
+  padding:14px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+  cursor:pointer;user-select:none;
+}
+.trouble-q-text{
+  font-family:'Oswald',sans-serif;font-weight:500;
+  font-size:14px;letter-spacing:.03em;color:var(--text);
+  flex:1;
+}
+.trouble-q-icon{
+  width:28px;height:28px;border-radius:8px;
+  background:var(--surface-2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--arc);transition:transform .25s;
+  flex-shrink:0;margin-left:10px;
+  font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:14px;
+}
+.trouble-card.open .trouble-q-icon{transform:rotate(45deg);}
+.trouble-a{
+  max-height:0;overflow:hidden;
+  transition:max-height .3s ease;
+}
+.trouble-card.open .trouble-a{max-height:600px;}
+.trouble-a-inner{
+  padding:0 16px 16px;
+  border-top:1px dashed var(--border);
+  padding-top:12px;
+  font-size:13px;color:var(--text);line-height:1.6;
+}
+.trouble-a-inner b{color:var(--arc);font-weight:600;}
+.trouble-a-inner ul{margin:8px 0 0 4px;list-style:none;}
+.trouble-a-inner li{
+  padding-left:16px;position:relative;margin-bottom:6px;
+  color:var(--muted);
+}
+.trouble-a-inner li::before{
+  content:'›';position:absolute;left:0;color:var(--arc);font-weight:600;
+}
+
+/* ═══════════ CALENDAR ═══════════ */
+.cal-header{
+  padding:14px 16px 10px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.year-tabs{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:10px;padding:3px;
+}
+.year-btn{
+  background:transparent;border:none;color:var(--muted);
+  padding:10px;border-radius:8px;cursor:pointer;
+  font-family:'Oswald',sans-serif;font-weight:600;
+  font-size:14px;letter-spacing:.06em;transition:all .2s;
+}
+.year-btn.active{
+  background:var(--card);color:var(--arc);
+  box-shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 2px 8px rgba(0,0,0,.3);
+}
+.month-nav{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:6px 8px;
+}
+.month-arrow{
+  width:36px;height:36px;border-radius:8px;
+  background:var(--surface-2);border:1px solid var(--border);
+  color:var(--text);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:600;
+  transition:all .15s;
+}
+.month-arrow:active{transform:scale(.94);background:rgba(255,107,26,.1);}
+.month-arrow:disabled{opacity:.3;cursor:not-allowed;}
+.month-label{
+  font-family:'Oswald',sans-serif;font-weight:600;
+  font-size:16px;letter-spacing:.04em;color:var(--text);
+  text-align:center;flex:1;
+}
+
+.weekdays{
+  display:grid;grid-template-columns:repeat(7,1fr);
+  padding:0 16px;
+  margin-bottom:6px;
+}
+.weekday{
+  text-align:center;padding:8px 0;
+  font-family:'Oswald',sans-serif;font-weight:500;
+  font-size:11px;letter-spacing:.1em;
+  color:var(--muted);text-transform:uppercase;
+}
+.weekday.we{color:var(--arc);}
+
+.cal-grid{
+  display:grid;grid-template-columns:repeat(7,1fr);
+  gap:5px;padding:0 16px 16px;
+}
+.cal-day{
+  aspect-ratio:1/1.05;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:9px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  cursor:pointer;transition:all .15s;
+  padding:4px 2px;position:relative;
+  overflow:hidden;
+}
+.cal-day.empty{background:transparent;border:none;cursor:default;}
+.cal-day.weekend{background:var(--surface-2);}
+.cal-day:active:not(.empty){transform:scale(.94);}
+.cal-day.today{
+  border-color:var(--arc);
+  box-shadow:0 0 0 1px var(--arc), 0 0 12px var(--arc-glow);
+}
+.cal-day.has-entry{
+  background:linear-gradient(180deg,rgba(255,107,26,.12),rgba(255,107,26,.04));
+  border-color:rgba(255,107,26,.4);
+}
+.cal-day.has-entry::after{
+  content:'';position:absolute;top:5px;right:5px;
+  width:5px;height:5px;border-radius:50%;
+  background:var(--arc);box-shadow:0 0 6px var(--arc);
+}
+/* Overtime days — more prominent yellow accent */
+.cal-day.has-overtime{
+  background:linear-gradient(180deg,rgba(255,200,69,.18),rgba(255,200,69,.06));
+  border-color:rgba(255,200,69,.55);
+  box-shadow:inset 0 0 0 1px rgba(255,200,69,.15);
+}
+.cal-day.has-overtime::after{
+  background:var(--safety);
+  box-shadow:0 0 8px var(--safety);
+}
+.cal-day.has-overtime .cal-d{color:var(--safety);}
+.cal-day.has-overtime .cal-h{color:var(--safety);}
+
+/* Free-text flag (weekend marks like Ρεπό, Άδεια) — blue accent */
+.cal-day.has-text-flag{
+  background:linear-gradient(180deg,rgba(59,130,246,.16),rgba(59,130,246,.04));
+  border-color:rgba(59,130,246,.5);
+}
+.cal-day.has-text-flag::after{
+  background:var(--info);
+  box-shadow:0 0 8px var(--info);
+}
+.cal-day.has-text-flag .cal-d{color:var(--info);}
+.cal-h-text{
+  color:var(--info) !important;
+  font-size:10px !important;
+  font-weight:700 !important;
+  letter-spacing:.05em;
+}
+.cal-d{
+  font-family:'IBM Plex Mono',monospace;font-weight:600;
+  font-size:14px;color:var(--text);line-height:1;
+}
+.cal-day.weekend .cal-d{color:var(--arc);}
+.cal-day.empty .cal-d{display:none;}
+.cal-h{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:9px;color:var(--muted);
+  margin-top:2px;letter-spacing:.04em;
+  font-weight:500;
+}
+.cal-day.has-entry .cal-h{color:var(--arc);font-weight:600;}
+
+/* Summary stats */
+.cal-summary{
+  padding:0 16px 16px;
+}
+.sum-card-wide{
+  background:linear-gradient(135deg,rgba(255,200,69,.12),rgba(255,200,69,.04)),var(--card);
+  border:1px solid rgba(255,200,69,.35);
+  border-radius:12px;
+  padding:18px 20px;
+  display:flex;flex-direction:column;gap:8px;
+  position:relative;overflow:hidden;
+}
+.sum-card-wide::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--safety),transparent);
+}
+.sum-value-big{
+  font-family:'IBM Plex Mono',monospace;font-weight:700;
+  font-size:34px;color:var(--safety);letter-spacing:-.02em;
+  display:flex;align-items:baseline;gap:8px;line-height:1;
+}
+.sum-value-unit{
+  font-size:13px;color:var(--muted);font-weight:400;
+  letter-spacing:.04em;
+}
+.sum-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 13px;
+  display:flex;flex-direction:column;gap:4px;
+}
+.sum-label{
+  font-family:'Oswald',sans-serif;font-weight:400;
+  font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);
+}
+.sum-value{
+  font-family:'IBM Plex Mono',monospace;font-weight:600;
+  font-size:20px;color:var(--text);letter-spacing:-.01em;
+}
+.sum-value.accent{color:var(--arc);}
+.sum-value .small{font-size:12px;color:var(--muted);font-weight:400;margin-left:3px;}
+
+/* Modal */
+.modal-bg{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,.75);
+  backdrop-filter:blur(8px);
+  display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;pointer-events:none;
+  transition:opacity .25s;
+}
+.modal-bg.open{opacity:1;pointer-events:auto;}
+.modal-box{
+  width:100%;max-width:480px;
+  background:var(--surface);
+  border-top:1px solid var(--border-hi);
+  border-radius:18px 18px 0 0;
+  padding:18px 16px env(safe-area-inset-bottom,16px);
+  max-height:90vh;overflow-y:auto;
+  transform:translateY(100%);
+  transition:transform .3s cubic-bezier(.2,.8,.3,1);
+}
+.modal-bg.open .modal-box{transform:translateY(0);}
+.modal-grip{
+  width:40px;height:4px;border-radius:100px;
+  background:var(--border-hi);
+  margin:0 auto 14px;
+}
+.modal-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:18px;padding:0 4px;
+}
+.modal-date{
+  font-family:'Oswald',sans-serif;font-weight:600;
+  font-size:18px;letter-spacing:.04em;color:var(--text);
+}
+.modal-close{
+  width:32px;height:32px;border-radius:8px;
+  background:var(--surface-2);border:1px solid var(--border);
+  color:var(--muted);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;
+}
+.field{margin-bottom:12px;}
+.field-label{
+  font-family:'Oswald',sans-serif;font-weight:500;
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:6px;display:block;
+}
+.field-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
+.field-input{
+  width:100%;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 14px;
+  color:var(--text);
+  font-family:'IBM Plex Sans',sans-serif;
+  font-size:15px;
+}
+.field-input:focus{
+  outline:none;border-color:var(--arc);
+  box-shadow:0 0 0 3px var(--arc-glow);
+}
+.field-input.mono{font-family:'IBM Plex Mono',monospace;}
+textarea.field-input{
+  min-height:70px;resize:vertical;font-family:'IBM Plex Sans',sans-serif;
+}
+.modal-foot{
+  display:grid;grid-template-columns:1fr 2fr;gap:10px;
+  margin-top:16px;
+}
+.btn{
+  border:none;border-radius:10px;
+  padding:14px;cursor:pointer;
+  font-family:'Oswald',sans-serif;font-weight:600;
+  font-size:13px;letter-spacing:.08em;text-transform:uppercase;
+  transition:all .15s;
+}
+.btn:active{transform:scale(.97);}
+.btn-del{
+  background:var(--surface-2);color:var(--bad);
+  border:1px solid rgba(239,68,68,.3);
+}
+.btn-save{
+  background:linear-gradient(180deg,#ff8a45,#ff6b1a);color:#fff;
+  box-shadow:0 4px 16px rgba(255,107,26,.3);
+}
+
+/* ═══════════ CREDIT FOOTER ═══════════ */
+.zorro-footer{
+  padding:24px 16px 12px;
+  text-align:center;
+  border-top:1px dashed var(--border);
+  margin:20px 16px 0;
+}
+.zorro-footer-line{
+  font-family:'Oswald',sans-serif;font-weight:500;
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--arc);margin-bottom:4px;
+}
+.zorro-footer-sub{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;color:var(--muted);letter-spacing:.08em;
+}
+
+/* ═══════════ BOTTOM NAV ═══════════ */
+#bottomnav{
+  position:fixed;bottom:0;left:0;right:0;
+  height:72px;z-index:100;
+  background:linear-gradient(0deg,rgba(10,10,12,.98),rgba(10,10,12,.92));
+  border-top:1px solid var(--border);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  display:grid;grid-template-columns:repeat(6,1fr);
+  padding:6px 2px env(safe-area-inset-bottom,4px);
+}
+.nav-btn{
+  background:transparent;border:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;color:var(--muted);
+  cursor:pointer;transition:color .15s;
+  padding:6px 1px;position:relative;
+  font-family:'Oswald',sans-serif;font-weight:500;
+  font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;
+}
+.nav-btn svg{width:20px;height:20px;}
+.nav-btn.active{color:var(--arc);}
+.nav-btn.active::before{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:22px;height:2px;background:var(--arc);
+  border-radius:0 0 2px 2px;
+  box-shadow:0 0 8px var(--arc);
+}
+
+/* utility */
+.hidden{display:none !important;}
+</style>
+</head>
+<body>
+
+<header id="topbar">
+  <div class="brand">
+    <div class="brand-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--arc);">
+        <path d="M3 21l3-9 8-8 5 5-8 8z"/>
+        <path d="M14 4l5 5"/>
+        <path d="M2 22l4-1"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <span class="brand-name">ΣυγκολλητHelper</span>
+      <span class="brand-sub">★ ZORRO CREW ★</span>
+    </div>
+  </div>
+  <div class="brand-badge">v0.5</div>
+</header>
+
+<main>
+
+  <!-- ═══════════ ΥΠΟΛΟΓΙΣΤΗΣ ═══════════ -->
+  <section class="view active" id="view-calc">
+
+    <div class="method-tabs">
+      <button class="method-tab active" data-method="mma" onclick="setMethod('mma')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="6" y1="3" x2="18" y2="21"/>
+          <circle cx="6" cy="3" r="1.5" fill="currentColor"/>
+          <path d="M16 18l3 1-1 3"/>
+        </svg>
+        <span class="m-name">MMA</span>
+        <span class="m-sub">ΗΛΕΚΤΡΟΔΙΟ</span>
+      </button>
+      <button class="method-tab" data-method="mig" onclick="setMethod('mig')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="6" width="10" height="12" rx="2"/>
+          <path d="M13 12h6l3 3"/>
+          <circle cx="8" cy="12" r="2"/>
+        </svg>
+        <span class="m-name">MIG/MAG</span>
+        <span class="m-sub">ΣΥΡΜΑ</span>
+      </button>
+      <button class="method-tab" data-method="tig" onclick="setMethod('tig')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v8"/>
+          <path d="M9 11h6l-1 7h-4z"/>
+          <path d="M12 19v3"/>
+        </svg>
+        <span class="m-name">TIG</span>
+        <span class="m-sub">ΒΟΛΦΡΑΜΙΟ</span>
+      </button>
+    </div>
+
+    <div class="card" style="margin-top:8px;">
+      <div class="card-head"><span class="card-label">Υλικό</span></div>
+      <div class="mat-toggle">
+        <button class="mat-btn active" data-mat="carbon" onclick="setMat('carbon')">Carbon Steel</button>
+        <button class="mat-btn" data-mat="inox" onclick="setMat('inox')">Inox 304/316</button>
+        <button class="mat-btn" data-mat="mixed" onclick="setMat('mixed')">Inox + Carbon Steel</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-label">Πάχος Υλικού</span>
+        <span class="card-value" id="thick-display">3.0 mm</span>
+      </div>
+      <div class="thick-row">
+        <div>
+          <span class="thick-val" id="thick-num">3</span><span class="thick-unit">mm</span>
+        </div>
+      </div>
+      <div class="slider-wrap">
+        <input type="range" id="thickness" min="1" max="15" step="0.5" value="3">
+      </div>
+      <div class="slider-marks">
+        <span>1mm</span><span>5mm</span><span>10mm</span><span>15mm</span>
+      </div>
+    </div>
+
+    <div class="card" id="consumable-card">
+      <div class="card-head"><span class="card-label" id="consumable-label">Ηλεκτρόδιο</span></div>
+      <div class="chips" id="consumable-chips"></div>
+    </div>
+
+    <div class="card hidden" id="position-card">
+      <div class="card-head"><span class="card-label">Θέση Συγκόλλησης</span></div>
+      <div class="chips">
+        <button class="chip active" data-pos="flat" onclick="setPos('flat')">Οριζόντια (PA)</button>
+        <button class="chip" data-pos="horiz" onclick="setPos('horiz')">Πλάγια (PB)</button>
+        <button class="chip" data-pos="vert" onclick="setPos('vert')">Κατακόρυφη (PF)</button>
+        <button class="chip" data-pos="over" onclick="setPos('over')">Οροφή (PE)</button>
+      </div>
+    </div>
+
+    <div class="result-card">
+      <div class="result-head">
+        <span class="result-title">Προτεινόμενες Παράμετροι</span>
+        <span class="result-stamp" id="result-stamp">MMA · CARBON STEEL · 3MM</span>
+      </div>
+
+      <div class="metric">
+        <span class="metric-label">Ένταση</span>
+        <span class="metric-value big" id="r-amp">90–130 <span class="metric-unit">A</span></span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Πόλωση</span>
+        <span class="metric-value pol"><span class="pol-tag" id="r-polarity">DC+</span></span>
+      </div>
+      <div class="metric" id="m-voltage">
+        <span class="metric-label">Τάση</span>
+        <span class="metric-value" id="r-voltage">— <span class="metric-unit">V</span></span>
+      </div>
+      <div class="metric" id="m-wirefeed">
+        <span class="metric-label">Ταχ. Σύρματος</span>
+        <span class="metric-value" id="r-wirefeed">— <span class="metric-unit">m/min</span></span>
+      </div>
+      <div class="metric" id="m-gas">
+        <span class="metric-label">Αέριο</span>
+        <span class="metric-value" id="r-gas" style="font-size:13px;">—</span>
+      </div>
+      <div class="metric" id="m-tungsten">
+        <span class="metric-label">Βολφράμιο</span>
+        <span class="metric-value" id="r-tungsten" style="font-size:14px;">—</span>
+      </div>
+      <div class="metric" id="m-filler">
+        <span class="metric-label">Ράβδος Πρόσθετου</span>
+        <span class="metric-value" id="r-filler" style="font-size:13px;">—</span>
+      </div>
+
+      <div class="result-note" id="r-note">
+        <b>Σημείωση:</b> Οι τιμές είναι ενδεικτικές. Ρύθμισε ψηλότερα για βαθύτερη διείσδυση.
+      </div>
+    </div>
+
+    <div style="height:20px"></div>
+  </section>
+
+
+  <!-- ═══════════ ΠΟΛΩΣΗ ═══════════ -->
+  <section class="view" id="view-pol">
+    <div class="section"><div class="section-title">Πίνακας Πόλωσης</div></div>
+
+    <div class="pol-table">
+      <div class="pol-row head">
+        <div class="pol-cell">ΜΕΘΟΔΟΣ</div>
+        <div class="pol-cell">CARBON STEEL</div>
+        <div class="pol-cell">INOX</div>
+      </div>
+
+      <div class="pol-row">
+        <div class="pol-cell method">MMA<br><span style="font-size:10px;color:var(--muted);font-weight:400;">E6013</span></div>
+        <div class="pol-cell">
+          <span class="pol-tag ac">AC</span>
+          <span class="pol-tag dcp">DC+</span>
+          <span class="pol-tag dcn">DC−</span>
+        </div>
+        <div class="pol-cell"><span style="color:var(--dim);font-size:11px;">δεν συνιστάται</span></div>
+      </div>
+
+      <div class="pol-row">
+        <div class="pol-cell method">MMA<br><span style="font-size:10px;color:var(--muted);font-weight:400;">E7018</span></div>
+        <div class="pol-cell">
+          <span class="pol-tag dcp">DC+</span>
+          <span style="font-size:10px;color:var(--muted);">βασικό</span>
+        </div>
+        <div class="pol-cell"><span style="color:var(--dim);font-size:11px;">δεν συνιστάται</span></div>
+      </div>
+
+      <div class="pol-row">
+        <div class="pol-cell method">MMA<br><span style="font-size:10px;color:var(--muted);font-weight:400;">E308L/316L</span></div>
+        <div class="pol-cell"><span style="color:var(--dim);font-size:11px;">δεν συνιστάται</span></div>
+        <div class="pol-cell">
+          <span class="pol-tag dcp">DC+</span>
+          <span style="font-size:10px;color:var(--muted);">DCEP</span>
+        </div>
+      </div>
+
+      <div class="pol-row" style="background:linear-gradient(90deg,rgba(168,85,247,.06),transparent);">
+        <div class="pol-cell method" style="color:var(--mixed);">MMA<br><span style="font-size:10px;color:var(--muted);font-weight:400;">E309L</span></div>
+        <div class="pol-cell" style="grid-column:span 2;">
+          <span class="pol-tag dcp">DC+</span>
+          <span style="font-size:11px;color:var(--mixed);font-weight:600;">INOX ↔ CARBON STEEL (μικτές)</span>
+        </div>
+      </div>
+
+      <div class="pol-row">
+        <div class="pol-cell method">MIG/MAG</div>
+        <div class="pol-cell"><span class="pol-tag dcp">DC+</span><span style="font-size:10px;color:var(--muted);">πάντα</span></div>
+        <div class="pol-cell"><span class="pol-tag dcp">DC+</span><span style="font-size:10px;color:var(--muted);">πάντα</span></div>
+      </div>
+
+      <div class="pol-row">
+        <div class="pol-cell method">TIG</div>
+        <div class="pol-cell"><span class="pol-tag dcn">DC−</span><span style="font-size:10px;color:var(--muted);">DCEN</span></div>
+        <div class="pol-cell"><span class="pol-tag dcn">DC−</span><span style="font-size:10px;color:var(--muted);">DCEN</span></div>
+      </div>
+    </div>
+
+    <div class="section"><div class="section-title">Επεξήγηση</div></div>
+
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <span class="pol-tag dcp">DC+</span>
+        <span style="font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.05em;color:var(--text);">DCEP — Reverse</span>
+      </div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.55;">
+        Το ηλεκτρόδιο/τσιμπίδα στο <b style="color:var(--text);">θετικό</b>. Η περισσότερη θερμότητα πάει στο <b style="color:var(--text);">ηλεκτρόδιο</b>. Δίνει βαθύτερη διείσδυση, σταθερό τόξο. Η πιο συνηθισμένη επιλογή.
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <span class="pol-tag dcn">DC−</span>
+        <span style="font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.05em;color:var(--text);">DCEN — Straight</span>
+      </div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.55;">
+        Το ηλεκτρόδιο στο <b style="color:var(--text);">αρνητικό</b>. Η θερμότητα συγκεντρώνεται στο <b style="color:var(--text);">τεμάχιο</b>. Για TIG είναι απαραίτητο. Στο MMA δίνει λιγότερη διείσδυση — καλό για λεπτές λαμαρίνες.
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <span class="pol-tag ac">AC</span>
+        <span style="font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.05em;color:var(--text);">Εναλλασσόμενο</span>
+      </div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.55;">
+        Η ένταση αλλάζει φορά συνέχεια. Αποφεύγει το <b style="color:var(--text);">arc blow</b> (φύσημα τόξου) σε μαγνητισμένα τεμάχια. Στο TIG χρειάζεται για αλουμίνιο.
+      </div>
+    </div>
+
+    <div style="height:20px"></div>
+  </section>
+
+
+  <!-- ═══════════ ΗΛΕΚΤΡΟΔΙΑ / ΣΥΡΜΑΤΑ ═══════════ -->
+  <section class="view" id="view-elec">
+    <div class="section"><div class="section-title">Ηλεκτρόδια MMA</div></div>
+
+    <div class="elec-card featured">
+      <div class="elec-head">
+        <span class="elec-code">E6013</span>
+        <span class="elec-tag carb">CARBON STEEL</span>
+      </div>
+      <div class="elec-desc">
+        Ρουτιλικό. Πιο εύκολο στη χρήση, ιδανικό για γενικές δουλειές. Σταθερό τόξο, εύκολο άναμμα, καθαρή σκωρία.
+      </div>
+      <div class="elec-meta">
+        <span><b>Πόλωση:</b> AC / DC±</span>
+        <span><b>Θέσεις:</b> όλες</span>
+        <span><b>Αντοχή:</b> 430 MPa</span>
+      </div>
+    </div>
+
+    <div class="elec-card featured">
+      <div class="elec-head">
+        <span class="elec-code">E7018</span>
+        <span class="elec-tag carb">CARBON STEEL</span>
+      </div>
+      <div class="elec-desc">
+        Βασικό, χαμηλού υδρογόνου. Για κρίσιμες ραφές, χάλυβες υψηλής αντοχής, χοντρές κατασκευές. <b style="color:var(--safety);">Στεγνά</b> ηλεκτρόδια, αλλιώς πορώδες.
+      </div>
+      <div class="elec-meta">
+        <span><b>Πόλωση:</b> DC+</span>
+        <span><b>Θέσεις:</b> όλες</span>
+        <span><b>Αντοχή:</b> 490 MPa</span>
+      </div>
+    </div>
+
+    <div class="elec-card featured">
+      <div class="elec-head">
+        <span class="elec-code">E308L-16</span>
+        <span class="elec-tag inox">INOX</span>
+      </div>
+      <div class="elec-desc">
+        Για inox 304 / 304L. Χαμηλός άνθρακας — αποφεύγει τη διάβρωση των ορίων κόκκων μετά τη συγκόλληση.
+      </div>
+      <div class="elec-meta">
+        <span><b>Πόλωση:</b> DC+</span>
+        <span><b>Θέσεις:</b> όλες</span>
+      </div>
+    </div>
+
+    <div class="elec-card featured">
+      <div class="elec-head">
+        <span class="elec-code">E316L-16</span>
+        <span class="elec-tag inox">INOX</span>
+      </div>
+      <div class="elec-desc">
+        Για inox 316 / 316L. Περιέχει μολυβδαίνιο — μεγαλύτερη αντοχή σε χλωριούχα και θαλασσινό περιβάλλον.
+      </div>
+      <div class="elec-meta">
+        <span><b>Πόλωση:</b> DC+</span>
+        <span><b>Θέσεις:</b> όλες</span>
+      </div>
+    </div>
+
+    <div class="elec-card featured-mixed">
+      <div class="elec-head">
+        <span class="elec-code">E309L-16</span>
+        <span class="elec-tag mix">INOX ↔ CARBON STEEL</span>
+      </div>
+      <div class="elec-desc">
+        <b style="color:var(--mixed);">Το πιο σημαντικό για μικτές συγκολλήσεις.</b> Για ένωση inox με carbon steel, ή ως ενδιάμεση στρώση (buffer) πριν την επικάλυψη με inox. Υψηλή περιεκτικότητα Cr/Ni — κρατά τη μεταλλουργία υγιή στη μετάβαση.
+      </div>
+      <div class="elec-meta">
+        <span><b>Πόλωση:</b> DC+</span>
+        <span><b>Θέσεις:</b> όλες</span>
+        <span><b>Cr:</b> ~24%</span>
+        <span><b>Ni:</b> ~13%</span>
+      </div>
+    </div>
+
+    <div class="section"><div class="section-title">Σύρματα MIG/MAG</div></div>
+
+    <div class="elec-card featured">
+      <div class="elec-head">
+        <span class="elec-code">ER70S-6</span>
+        <span class="elec-tag carb">CARBON STEEL</span>
+      </div>
+      <div class="elec-desc">
+        Το πιο κοινό σύρμα carbon steel. Υψηλή περιεκτικότητα σε Si και Mn — δουλεύει και πάνω σε ελαφρά σκουριασμένο υλικό.
+      </div>
+      <div class="elec-meta">
+        <span><b>Αέριο:</b> Ar/CO₂ 82/18</span>
+        <span><b>Διάμετροι:</b> 0.6 / 0.8 / 1.0 / 1.2</span>
+      </div>
+    </div>
+
+    <div class="elec-card featured">
+      <div class="elec-head">
+        <span class="elec-code">ER308LSi</span>
+        <span class="elec-tag inox">INOX</span>
+      </div>
+      <div class="elec-desc">
+        Για inox 304/304L. Το Si βοηθά τη ρευστότητα της ραφής.
+      </div>
+      <div class="elec-meta">
+        <span><b>Αέριο:</b> Ar 98% + CO₂ 2%</span>
+        <span><b>Διάμετροι:</b> 0.8 / 1.0</span>
+      </div>
+    </div>
+
+    <div class="elec-card">
+      <div class="elec-head">
+        <span class="elec-code">ER316LSi</span>
+        <span class="elec-tag inox">INOX</span>
+      </div>
+      <div class="elec-desc">
+        Για inox 316/316L. Με μολυβδαίνιο για χημική/θαλάσσια αντοχή.
+      </div>
+      <div class="elec-meta">
+        <span><b>Αέριο:</b> Ar 98% + CO₂ 2%</span>
+      </div>
+    </div>
+
+    <div class="elec-card featured-mixed">
+      <div class="elec-head">
+        <span class="elec-code">ER309LSi</span>
+        <span class="elec-tag mix">INOX ↔ CARBON STEEL</span>
+      </div>
+      <div class="elec-desc">
+        Το αντίστοιχο του E309L-16 σε σύρμα MIG. Για συγκόλληση inox με carbon steel, ή ως πρώτη στρώση πάνω σε carbon steel πριν επικαλυφθεί με inox.
+      </div>
+      <div class="elec-meta">
+        <span><b>Αέριο:</b> Ar 98% + CO₂ 2%</span>
+        <span><b>Διάμετροι:</b> 0.8 / 1.0 / 1.2</span>
+      </div>
+    </div>
+
+    <div class="section"><div class="section-title">Βολφράμια TIG</div></div>
+
+    <div class="elec-card">
+      <div class="elec-head">
+        <span class="elec-code">WL15 — Χρυσό</span>
+        <span class="elec-tag" style="background:rgba(255,200,69,.1);color:var(--safety);border-color:rgba(255,200,69,.3);">UNIVERSAL</span>
+      </div>
+      <div class="elec-desc">
+        2% Λανθάνιο. Καλύτερη επιλογή σήμερα — για carbon steel, inox και αλουμίνιο. Μη ραδιενεργό.
+      </div>
+    </div>
+
+    <div class="elec-card">
+      <div class="elec-head">
+        <span class="elec-code">WC20 — Γκρι</span>
+        <span class="elec-tag" style="background:rgba(74,222,128,.08);color:var(--good);border-color:rgba(74,222,128,.25);">DC</span>
+      </div>
+      <div class="elec-desc">
+        2% Δημήτριο. Άριστο για DC σε χάλυβα και inox. Εύκολο άναμμα σε χαμηλές εντάσεις.
+      </div>
+    </div>
+
+    <div class="elec-card">
+      <div class="elec-head">
+        <span class="elec-code">WT20 — Κόκκινο</span>
+        <span class="elec-tag" style="background:rgba(239,68,68,.1);color:var(--bad);border-color:rgba(239,68,68,.25);">ΡΑΔΙΕΝΕΡΓΟ</span>
+      </div>
+      <div class="elec-desc">
+        2% Θόριο. Παραδοσιακό αλλά <b style="color:var(--bad);">ελαφρά ραδιενεργό</b> — προτίμησε WL15 αν μπορείς.
+      </div>
+    </div>
+
+    <div style="height:20px"></div>
+  </section>
+
+
+  <!-- ═══════════ ΣΥΜΒΟΛΑ ═══════════ -->
+  <section class="view" id="view-sym">
+    <div class="section"><div class="section-title">Βασικά Σύμβολα Συγκόλλησης</div></div>
+
+    <div class="sym-grid">
+      <div class="sym-card">
+        <div class="sym-glyph">
+          <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="6" y1="42" x2="54" y2="42"/>
+            <polygon points="20,42 30,28 40,42" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="sym-name">Ραφή V</div>
+        <div class="sym-desc">Fillet weld<br>(γωνιακή)</div>
+      </div>
+
+      <div class="sym-card">
+        <div class="sym-glyph">
+          <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="6" y1="42" x2="54" y2="42"/>
+            <line x1="20" y1="42" x2="30" y2="20"/>
+            <line x1="40" y1="42" x2="30" y2="20"/>
+          </svg>
+        </div>
+        <div class="sym-name">Single V</div>
+        <div class="sym-desc">Λοξοτόμηση<br>μονής όψης</div>
+      </div>
+
+      <div class="sym-card">
+        <div class="sym-glyph">
+          <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="6" y1="30" x2="54" y2="30"/>
+            <line x1="20" y1="30" x2="30" y2="10"/>
+            <line x1="40" y1="30" x2="30" y2="10"/>
+            <line x1="20" y1="30" x2="30" y2="50"/>
+            <line x1="40" y1="30" x2="30" y2="50"/>
+          </svg>
+        </div>
+        <div class="sym-name">Double V (X)</div>
+        <div class="sym-desc">Διπλή λοξοτόμηση<br>για χοντρά</div>
+      </div>
+
+      <div class="sym-card">
+        <div class="sym-glyph">
+          <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="6" y1="42" x2="54" y2="42"/>
+            <path d="M20 42 Q30 22 40 42" fill="none"/>
+          </svg>
+        </div>
+        <div class="sym-name">U Groove</div>
+        <div class="sym-desc">Καμπύλη ρίζα<br>για βαριές κατασκευές</div>
+      </div>
+
+      <div class="sym-card">
+        <div class="sym-glyph">
+          <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="6" y1="42" x2="54" y2="42"/>
+            <line x1="22" y1="42" x2="22" y2="22"/>
+            <line x1="38" y1="42" x2="38" y2="22"/>
+            <line x1="22" y1="22" x2="38" y2="22"/>
+          </svg>
+        </div>
+        <div class="sym-name">Square Butt</div>
+        <div class="sym-desc">Μετωπική<br>χωρίς λοξοτομή</div>
+      </div>
+
+      <div class="sym-card">
+        <div class="sym-glyph">
+          <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="30" cy="30" r="10" fill="none"/>
+            <line x1="6" y1="30" x2="20" y2="30"/>
+            <line x1="40" y1="30" x2="54" y2="30"/>
+          </svg>
+        </div>
+        <div class="sym-name">Plug / Spot</div>
+        <div class="sym-desc">Σημειακή<br>συγκόλληση</div>
+      </div>
+
+      <div class="sym-card">
+        <div class="sym-glyph">
+          <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="6" y1="42" x2="54" y2="42"/>
+            <polygon points="20,42 30,28 40,42" fill="none"/>
+            <circle cx="20" cy="42" r="3" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="sym-name">All-Around</div>
+        <div class="sym-desc">Κύκλος = γύρω-γύρω<br>ολόκληρο τεμάχιο</div>
+      </div>
+
+      <div class="sym-card">
+        <div class="sym-glyph">
+          <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="6" y1="42" x2="54" y2="42"/>
+            <polygon points="20,42 30,28 40,42" fill="none"/>
+            <line x1="14" y1="46" x2="46" y2="46"/>
+            <line x1="14" y1="50" x2="46" y2="50"/>
+          </svg>
+        </div>
+        <div class="sym-name">Field Weld</div>
+        <div class="sym-desc">Σημαία = συγκόλληση<br>στο εργοτάξιο</div>
+      </div>
+    </div>
+
+    <div class="section"><div class="section-title">Δομή Συμβόλου</div></div>
+
+    <div class="card" style="padding:18px 16px;">
+      <svg viewBox="0 0 320 140" style="width:100%;height:auto;display:block;" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="40" y1="80" x2="240" y2="80" stroke="var(--text)"/>
+        <line x1="40" y1="80" x2="20" y2="115" stroke="var(--text)"/>
+        <polygon points="20,115 26,108 28,118" fill="var(--text)" stroke="none"/>
+        <line x1="240" y1="80" x2="260" y2="65" stroke="var(--text)"/>
+        <line x1="240" y1="80" x2="260" y2="95" stroke="var(--text)"/>
+        <line x1="100" y1="80" x2="115" y2="100" stroke="var(--arc)"/>
+        <line x1="130" y1="80" x2="115" y2="100" stroke="var(--arc)"/>
+        <line x1="160" y1="80" x2="175" y2="60" stroke="var(--info)"/>
+        <line x1="190" y1="80" x2="175" y2="60" stroke="var(--info)"/>
+        <text x="80" y="76" fill="var(--safety)" font-family="IBM Plex Mono" font-size="12">5</text>
+        <text x="80" y="98" fill="var(--arc)" font-family="IBM Plex Mono" font-size="11">a</text>
+        <text x="265" y="72" fill="var(--text)" font-family="IBM Plex Mono" font-size="11">EN</text>
+      </svg>
+      <div style="margin-top:12px;font-size:12px;color:var(--muted);line-height:1.7;">
+        <div><span style="color:var(--arc);font-weight:600;">▼ Κάτω από γραμμή:</span> Συγκόλληση από την πλευρά του βέλους</div>
+        <div><span style="color:var(--info);font-weight:600;">▲ Πάνω από γραμμή:</span> Συγκόλληση από την αντίθετη πλευρά</div>
+        <div><span style="color:var(--safety);font-weight:600;">5:</span> Μέγεθος ραφής σε mm</div>
+      </div>
+    </div>
+
+    <div style="height:20px"></div>
+  </section>
+
+
+  <!-- ═══════════ ΒΟΗΘΕΙΑ ═══════════ -->
+  <section class="view" id="view-help">
+    <div class="section"><div class="section-title">Συνηθισμένα Προβλήματα</div></div>
+
+    <div class="trouble-card" onclick="this.classList.toggle('open')">
+      <div class="trouble-q">
+        <span class="trouble-q-text">Κολλάει το ηλεκτρόδιο στο τεμάχιο</span>
+        <span class="trouble-q-icon">+</span>
+      </div>
+      <div class="trouble-a"><div class="trouble-a-inner">
+        <b>Πιθανές αιτίες:</b>
+        <ul>
+          <li>Πολύ χαμηλή ένταση — αύξησε 10-20 A</li>
+          <li>Λάθος πόλωση για το ηλεκτρόδιο</li>
+          <li>Υγρό ηλεκτρόδιο (ειδικά E7018) — στέγνωσε στους 250°C για 1-2 ώρες</li>
+          <li>Κακή επαφή της γείωσης — καθάρισε το σημείο</li>
+          <li>Πολύ μακρύ τόξο στο άναμμα — ξεκίνα με τσούξιμο "σα να ανάβεις σπίρτο"</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="trouble-card" onclick="this.classList.toggle('open')">
+      <div class="trouble-q">
+        <span class="trouble-q-text">Πορώδης ραφή (τρυπίτσες/φουσκάλες)</span>
+        <span class="trouble-q-icon">+</span>
+      </div>
+      <div class="trouble-a"><div class="trouble-a-inner">
+        <b>Πιθανές αιτίες:</b>
+        <ul>
+          <li>Βρώμικο υλικό — λίπη, σκουριά, μπογιά, υγρασία</li>
+          <li>Υγρά ηλεκτρόδια ή σύρμα</li>
+          <li>MIG/TIG: ανεπαρκές αέριο, διαρροή στο σωλήνα, αέρας/ρεύμα στο χώρο</li>
+          <li>MIG: λάθος αέριο — π.χ. καθαρό CO₂ σε λεπτό υλικό</li>
+          <li>Πολύ μακρύ τόξο</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="trouble-card" onclick="this.classList.toggle('open')">
+      <div class="trouble-q">
+        <span class="trouble-q-text">Ραγίσματα στη ραφή</span>
+        <span class="trouble-q-icon">+</span>
+      </div>
+      <div class="trouble-a"><div class="trouble-a-inner">
+        <b>Πιθανές αιτίες:</b>
+        <ul>
+          <li>Πολύ γρήγορη ψύξη — προθέρμανε το υλικό σε χοντρά (>10mm)</li>
+          <li>Λάθος ηλεκτρόδιο — υψηλός άνθρακας/υδρογόνο</li>
+          <li>Μικτές συγκολλήσεις inox/carbon steel με λάθος ηλεκτρόδιο — χρησιμοποίησε E309L</li>
+          <li>Inox με λάθος ηλεκτρόδιο για το grade</li>
+          <li>Υπερβολικός περιορισμός της ραφής (ακαμψία τεμαχίου)</li>
+          <li>Ραφή πολύ μικρή για το πάχος → αύξησε διατομή</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="trouble-card" onclick="this.classList.toggle('open')">
+      <div class="trouble-q">
+        <span class="trouble-q-text">Πιτσιλιές / πολύ "πιτσίλισμα"</span>
+        <span class="trouble-q-icon">+</span>
+      </div>
+      <div class="trouble-a"><div class="trouble-a-inner">
+        <b>Πιθανές αιτίες:</b>
+        <ul>
+          <li>Πολύ υψηλή ένταση</li>
+          <li>MIG: λάθος τάση — δοκίμασε χαμηλότερη</li>
+          <li>MIG: λάθος ταχύτητα σύρματος για την ένταση</li>
+          <li>Πολύ μακρύ τόξο</li>
+          <li>Λάθος γωνία τσιμπίδας/ηλεκτροδίου</li>
+          <li>Μαγνητισμένο υλικό → δοκίμασε AC</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="trouble-card" onclick="this.classList.toggle('open')">
+      <div class="trouble-q">
+        <span class="trouble-q-text">Δεν διεισδύει — μένει "από πάνω"</span>
+        <span class="trouble-q-icon">+</span>
+      </div>
+      <div class="trouble-a"><div class="trouble-a-inner">
+        <b>Πιθανές αιτίες:</b>
+        <ul>
+          <li>Πολύ χαμηλή ένταση για το πάχος</li>
+          <li>Πολύ γρήγορη κίνηση</li>
+          <li>Λάθος πόλωση — DC− δίνει λιγότερη διείσδυση από DC+</li>
+          <li>Πολύ μακρύ τόξο</li>
+          <li>Λάθος γωνία — γείρε ελαφρά προς τη φορά κίνησης</li>
+          <li>Δεν έχεις λοξοτομήσει σε >5mm πάχος</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="trouble-card" onclick="this.classList.toggle('open')">
+      <div class="trouble-q">
+        <span class="trouble-q-text">Undercut (κόψιμο στις άκρες)</span>
+        <span class="trouble-q-icon">+</span>
+      </div>
+      <div class="trouble-a"><div class="trouble-a-inner">
+        <b>Πιθανές αιτίες:</b>
+        <ul>
+          <li>Πολύ υψηλή ένταση</li>
+          <li>Πολύ γρήγορη κίνηση</li>
+          <li>Λάθος γωνία ηλεκτροδίου</li>
+          <li>Δεν στέκεις στις άκρες — κάνε μικρή στάση</li>
+          <li>Πολύ μακρύ τόξο</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="trouble-card" onclick="this.classList.toggle('open')">
+      <div class="trouble-q">
+        <span class="trouble-q-text">Φύσημα τόξου (arc blow)</span>
+        <span class="trouble-q-icon">+</span>
+      </div>
+      <div class="trouble-a"><div class="trouble-a-inner">
+        <b>Πιθανές αιτίες:</b>
+        <ul>
+          <li>Μαγνητισμένο τεμάχιο — δοκίμασε AC αντί DC</li>
+          <li>Γείωση σε λάθος σημείο — βάλε την κοντά στο σημείο συγκόλλησης</li>
+          <li>Δούλεψε προς τη γείωση, όχι μακριά της</li>
+          <li>Ξεμαγνήτισε το τεμάχιο (degausser)</li>
+          <li>Τύλιξε το καλώδιο γύρω από το τεμάχιο 3-4 φορές</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="trouble-card" onclick="this.classList.toggle('open')">
+      <div class="trouble-q">
+        <span class="trouble-q-text">TIG: μαυρίζει το βολφράμιο</span>
+        <span class="trouble-q-icon">+</span>
+      </div>
+      <div class="trouble-a"><div class="trouble-a-inner">
+        <b>Πιθανές αιτίες:</b>
+        <ul>
+          <li>Ανεπαρκές αέριο — αύξησε σε 7-10 L/min</li>
+          <li>Πολύ μικρό post-flow — βάλε 5-8 sec</li>
+          <li>Διαρροή στο σωλήνα/τσιμπίδα</li>
+          <li>Άκουμπο του βολφραμίου στο λουτρό ή το πρόσθετο</li>
+          <li>Λάθος πόλωση — DC+ καίει το βολφράμιο, χρειάζεσαι DC−</li>
+          <li>Ρεύμα/αέρας στον χώρο</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="trouble-card" onclick="this.classList.toggle('open')">
+      <div class="trouble-q">
+        <span class="trouble-q-text">MIG: το σύρμα μπλοκάρει στο rouleau</span>
+        <span class="trouble-q-icon">+</span>
+      </div>
+      <div class="trouble-a"><div class="trouble-a-inner">
+        <b>Πιθανές αιτίες:</b>
+        <ul>
+          <li>Λάθος μέγεθος ροδάκι για τη διάμετρο σύρματος</li>
+          <li>Πίεση ροδακιού πολύ μεγάλη/μικρή</li>
+          <li>Φθαρμένο tip στην τσιμπίδα — αλλαγή</li>
+          <li>Λυγισμένη τσιμπίδα/καλώδιο</li>
+          <li>Σκουριά/βρωμιά στο εσωτερικό λάστιχο τροφοδοσίας</li>
+          <li>Λάθος είδος καναλιού — χάλκινο για carbon steel, teflon για inox/αλουμίνιο</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <!-- Zorro footer credit at end of help section -->
+    <div class="zorro-footer">
+      <div class="zorro-footer-line">★ ZORRO CREW EDITION ★</div>
+      <div class="zorro-footer-sub">Αποκλειστική χρήση της παρέας του Zorro</div>
+      <div class="zorro-footer-sub" style="margin-top:6px;">Δεν διανέμεται εμπορικά</div>
+    </div>
+
+    <div style="height:20px"></div>
+  </section>
+
+
+  <!-- ═══════════ ΗΜΕΡΟΛΟΓΙΟ (NEW) ═══════════ -->
+  <section class="view" id="view-cal">
+    <div class="cal-header">
+      <div class="year-tabs">
+        <button class="year-btn active" data-year="2026" onclick="setCalYear(2026)">2026</button>
+        <button class="year-btn" data-year="2027" onclick="setCalYear(2027)">2027</button>
+      </div>
+      <div class="month-nav">
+        <button class="month-arrow" onclick="prevMonth()">‹</button>
+        <span class="month-label" id="cal-month-label">Ιανουάριος 2026</span>
+        <button class="month-arrow" onclick="nextMonth()">›</button>
+      </div>
+    </div>
+
+    <div class="weekdays">
+      <span class="weekday">Δε</span>
+      <span class="weekday">Τρ</span>
+      <span class="weekday">Τε</span>
+      <span class="weekday">Πε</span>
+      <span class="weekday">Πα</span>
+      <span class="weekday we">Σα</span>
+      <span class="weekday we">Κυ</span>
+    </div>
+
+    <div class="cal-grid" id="cal-grid"></div>
+
+    <div class="cal-summary">
+      <div class="sum-card sum-card-wide">
+        <span class="sum-label">Σύνολο Υπερωριών Μήνα</span>
+        <span class="sum-value sum-value-big" id="sum-overtime">0<span class="sum-value-unit">ώρες</span></span>
+      </div>
+    </div>
+
+    <div style="height:20px"></div>
+  </section>
+
+</main>
+
+<!-- ═══════════ MODAL (Calendar Entry) ═══════════ -->
+<div class="modal-bg" id="cal-modal" onclick="onModalBgClick(event)">
+  <div class="modal-box">
+    <div class="modal-grip"></div>
+    <div class="modal-head">
+      <span class="modal-date" id="modal-date">—</span>
+      <button class="modal-close" onclick="closeCalModal()">×</button>
+    </div>
+
+    <div class="field">
+      <label class="field-label" id="lbl-overtime">Ώρες Υπερωρίας</label>
+      <input type="number" class="field-input mono" id="inp-overtime" min="0" max="24" step="0.5" placeholder="0" inputmode="decimal">
+      <div id="overtime-hint" style="display:none;font-size:11px;color:var(--info);margin-top:6px;font-family:'IBM Plex Mono',monospace;letter-spacing:.04em;">
+        Σαββατοκύριακο — μπορείς να γράψεις ώρες ή λέξη (π.χ. Ρεπό)
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Σημειώσεις</label>
+      <textarea class="field-input" id="inp-notes" placeholder="τι έκανες, υλικά, οτιδήποτε χρήσιμο..."></textarea>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn btn-del" onclick="deleteEntry()">Σβήσιμο</button>
+      <button class="btn btn-save" onclick="saveEntry()">Αποθήκευση</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ BOTTOM NAV (6 buttons) ═══════════ -->
+<nav id="bottomnav">
+  <button class="nav-btn active" data-view="calc" onclick="showView('calc')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="3" width="16" height="18" rx="2"/>
+      <line x1="8" y1="7" x2="16" y2="7"/>
+      <line x1="8" y1="12" x2="10" y2="12"/>
+      <line x1="13" y1="12" x2="14" y2="12"/>
+      <line x1="16" y1="12" x2="16" y2="12"/>
+      <line x1="8" y1="16" x2="10" y2="16"/>
+      <line x1="13" y1="16" x2="14" y2="16"/>
+      <line x1="16" y1="16" x2="16" y2="16"/>
+    </svg>
+    Υπολογ.
+  </button>
+  <button class="nav-btn" data-view="pol" onclick="showView('pol')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10"/>
+    </svg>
+    Πόλωση
+  </button>
+  <button class="nav-btn" data-view="elec" onclick="showView('elec')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="6" y1="3" x2="18" y2="21"/>
+      <circle cx="6" cy="3" r="2" fill="currentColor"/>
+    </svg>
+    Υλικά
+  </button>
+  <button class="nav-btn" data-view="sym" onclick="showView('sym')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="3" y1="18" x2="21" y2="18"/>
+      <polygon points="8,18 12,10 16,18" fill="none"/>
+    </svg>
+    Σύμβολα
+  </button>
+  <button class="nav-btn" data-view="cal" onclick="showView('cal')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="16" rx="2"/>
+      <line x1="3" y1="10" x2="21" y2="10"/>
+      <line x1="8" y1="3" x2="8" y2="7"/>
+      <line x1="16" y1="3" x2="16" y2="7"/>
+    </svg>
+    Ημερολ.
+  </button>
+  <button class="nav-btn" data-view="help" onclick="showView('help')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M9.5 9a2.5 2.5 0 015 0c0 1.5-2.5 2-2.5 4"/>
+      <line x1="12" y1="17" x2="12" y2="17.01" stroke-width="3"/>
+    </svg>
+    Βοήθεια
+  </button>
+</nav>
+
+
+<script>
+/* ═══════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════ */
+const state = {
+  method: 'mma',
+  material: 'carbon',
+  thickness: 3,
+  position: 'flat',
+  consumable: 'E6013'
+};
+
+const CONSUMABLES = {
+  mma: {
+    carbon: ['E6013', 'E7018'],
+    inox:   ['E308L-16', 'E316L-16'],
+    mixed:  ['E309L-16']
+  },
+  mig: {
+    carbon: ['0.6mm', '0.8mm', '1.0mm', '1.2mm'],
+    inox:   ['0.8mm', '1.0mm'],
+    mixed:  ['0.8mm', '1.0mm', '1.2mm']
+  },
+  tig: {
+    carbon: ['1.6mm', '2.4mm', '3.2mm'],
+    inox:   ['1.6mm', '2.4mm', '3.2mm'],
+    mixed:  ['1.6mm', '2.4mm', '3.2mm']
+  }
+};
+
+/* MMA amperage tables — by electrode rod diameter */
+const MMA_AMPS = {
+  'E6013':    { '2.0':[40,70],  '2.5':[60,100], '3.25':[90,140], '4.0':[130,190], '5.0':[180,240] },
+  'E7018':    { '2.5':[70,110], '3.25':[100,150], '4.0':[140,200], '5.0':[190,260] },
+  'E308L-16': { '2.0':[35,65],  '2.5':[55,90],  '3.25':[85,125], '4.0':[120,170] },
+  'E316L-16': { '2.0':[35,65],  '2.5':[55,90],  '3.25':[85,125], '4.0':[120,170] },
+  'E309L-16': { '2.5':[55,90],  '3.25':[85,125], '4.0':[120,170] }
+};
+
+function suggestMMARod(thickness){
+  if (thickness <= 2)  return '2.0';
+  if (thickness <= 3)  return '2.5';
+  if (thickness <= 6)  return '3.25';
+  if (thickness <= 10) return '4.0';
+  return '5.0';
+}
+
+const MIG_TABLE = {
+  '0.6mm': [
+    { tmax:1.5, amp:[35,70],  volt:[14,16], wfs:[2,5] },
+    { tmax:2.5, amp:[60,90],  volt:[15,17], wfs:[4,7] }
+  ],
+  '0.8mm': [
+    { tmax:2,   amp:[60,100], volt:[15,18], wfs:[3,6] },
+    { tmax:3,   amp:[90,130], volt:[17,19], wfs:[5,8] },
+    { tmax:5,   amp:[120,160],volt:[18,21], wfs:[6,10]},
+    { tmax:99,  amp:[150,200],volt:[20,23], wfs:[8,13]}
+  ],
+  '1.0mm': [
+    { tmax:3,   amp:[100,140],volt:[17,20], wfs:[3,6] },
+    { tmax:5,   amp:[130,180],volt:[19,22], wfs:[5,8] },
+    { tmax:8,   amp:[170,230],volt:[21,25], wfs:[6,11]},
+    { tmax:99,  amp:[200,280],volt:[23,28], wfs:[8,14]}
+  ],
+  '1.2mm': [
+    { tmax:5,   amp:[150,200],volt:[19,23], wfs:[3,6] },
+    { tmax:8,   amp:[200,260],volt:[22,27], wfs:[5,9] },
+    { tmax:12,  amp:[240,310],volt:[25,30], wfs:[7,12]},
+    { tmax:99,  amp:[280,360],volt:[27,33], wfs:[9,15]}
+  ]
+};
+
+const TIG_TABLE = {
+  '1.6mm': [
+    { tmax:1, amp:[20,50] },
+    { tmax:2, amp:[40,80] },
+    { tmax:3, amp:[60,110] }
+  ],
+  '2.4mm': [
+    { tmax:2, amp:[60,100] },
+    { tmax:3, amp:[90,140] },
+    { tmax:5, amp:[120,180] },
+    { tmax:99,amp:[150,220]}
+  ],
+  '3.2mm': [
+    { tmax:4, amp:[130,180] },
+    { tmax:6, amp:[170,230] },
+    { tmax:99,amp:[200,290] }
+  ]
+};
+
+/* ═══════════════════════════════════════════
+   UI WIRING
+═══════════════════════════════════════════ */
+function setMethod(m){
+  state.method = m;
+  document.querySelectorAll('.method-tab').forEach(b=>{
+    b.classList.toggle('active', b.dataset.method===m);
+  });
+  document.getElementById('position-card').classList.toggle('hidden', m!=='mma');
+  document.getElementById('m-voltage').classList.toggle('hidden', m!=='mig');
+  document.getElementById('m-wirefeed').classList.toggle('hidden', m!=='mig');
+  document.getElementById('m-gas').classList.toggle('hidden', m==='mma');
+  document.getElementById('m-tungsten').classList.toggle('hidden', m!=='tig');
+  document.getElementById('m-filler').classList.toggle('hidden', m!=='tig');
+  const lblMap = { mma:'Ηλεκτρόδιο', mig:'Διάμετρος Σύρματος', tig:'Διάμετρος Βολφραμίου' };
+  document.getElementById('consumable-label').textContent = lblMap[m];
+  rebuildChips();
+  compute();
+}
+
+function setMat(mat){
+  state.material = mat;
+  document.querySelectorAll('.mat-btn').forEach(b=>{
+    b.classList.toggle('active', b.dataset.mat===mat);
+  });
+  rebuildChips();
+  compute();
+}
+
+function setPos(p){
+  state.position = p;
+  document.querySelectorAll('[data-pos]').forEach(b=>{
+    b.classList.toggle('active', b.dataset.pos===p);
+  });
+  compute();
+}
+
+function rebuildChips(){
+  const opts = CONSUMABLES[state.method][state.material] || [];
+  if (!opts.includes(state.consumable)) state.consumable = opts[0];
+  const wrap = document.getElementById('consumable-chips');
+  wrap.innerHTML = opts.map(o =>
+    `<button class="chip ${o===state.consumable?'active':''}" onclick="setConsumable('${o}')">${o}</button>`
+  ).join('');
+}
+
+function setConsumable(c){
+  state.consumable = c;
+  document.querySelectorAll('#consumable-chips .chip').forEach(b=>{
+    b.classList.toggle('active', b.textContent===c);
+  });
+  compute();
+}
+
+document.getElementById('thickness').addEventListener('input', e=>{
+  state.thickness = parseFloat(e.target.value);
+  document.getElementById('thick-num').textContent = state.thickness;
+  document.getElementById('thick-display').textContent = state.thickness.toFixed(1) + ' mm';
+  compute();
+});
+
+/* ═══════════════════════════════════════════
+   COMPUTE RESULTS
+═══════════════════════════════════════════ */
+function compute(){
+  const t = state.thickness;
+  const matLabel = state.material==='carbon' ? 'CARBON STEEL' : state.material==='inox' ? 'INOX' : 'MIXED';
+  const stamp = `${state.method.toUpperCase()} · ${matLabel} · ${t}MM`;
+  document.getElementById('result-stamp').textContent = stamp;
+
+  if (state.method === 'mma'){
+    computeMMA(t);
+  } else if (state.method === 'mig'){
+    computeMIG(t);
+  } else {
+    computeTIG(t);
+  }
+}
+
+function computeMMA(t){
+  const rod = suggestMMARod(t);
+  const table = MMA_AMPS[state.consumable];
+  const range = (table && table[rod]) || null;
+
+  let ampStr = '—';
+  if (range){
+    let [lo, hi] = range;
+    if (state.position === 'vert')  { lo = Math.round(lo*0.85); hi = Math.round(hi*0.85); }
+    if (state.position === 'over')  { lo = Math.round(lo*0.80); hi = Math.round(hi*0.80); }
+    if (state.position === 'horiz') { lo = Math.round(lo*0.92); hi = Math.round(hi*0.92); }
+    ampStr = `${lo}–${hi}`;
+  }
+  setAmp(ampStr);
+
+  const pol = mmaPolarity(state.consumable);
+  setPolarity(pol.tag, pol.cls);
+
+  let note = `Πάχος ${t}mm → πρότεινε ηλεκτρόδιο <b>Ø${rod}mm</b>. `;
+  if (state.consumable === 'E7018') note += 'Στέγνωσε το ηλεκτρόδιο πριν τη χρήση. ';
+  if (state.consumable === 'E309L-16') note += '<b style="color:#a855f7;">Για μικτή συγκόλληση inox/carbon steel.</b> ';
+  if (state.position !== 'flat') note += 'Μειωμένη ένταση ~10-20% λόγω θέσης.';
+  document.getElementById('r-note').innerHTML = `<b>Σημείωση:</b> ${note}`;
+}
+
+function mmaPolarity(consumable){
+  if (consumable === 'E7018') return {tag:'DC+', cls:'dcp'};
+  if (consumable.startsWith('E308L') || consumable.startsWith('E316L') || consumable.startsWith('E309L'))
+    return {tag:'DC+', cls:'dcp'};
+  return {tag:'AC / DC±', cls:''};
+}
+
+function computeMIG(t){
+  const dia = state.consumable;
+  const rows = MIG_TABLE[dia] || [];
+  const row = rows.find(r => t <= r.tmax) || rows[rows.length-1];
+  if (!row){ setAmp('—'); return; }
+
+  let lo = row.amp[0], hi = row.amp[1];
+  if (state.material === 'inox' || state.material === 'mixed'){
+    lo = Math.round(lo*0.9);
+    hi = Math.round(hi*0.9);
+  }
+  setAmp(`${lo}–${hi}`);
+  document.getElementById('r-voltage').innerHTML = `${row.volt[0]}–${row.volt[1]} <span class="metric-unit">V</span>`;
+  document.getElementById('r-wirefeed').innerHTML = `${row.wfs[0]}–${row.wfs[1]} <span class="metric-unit">m/min</span>`;
+
+  setPolarity('DC+', 'dcp');
+
+  let gas, wireType;
+  if (state.material === 'carbon'){
+    gas = 'Ar/CO₂ 82/18 (M21)';
+    wireType = 'ER70S-6';
+  } else if (state.material === 'inox'){
+    gas = 'Ar 98% + CO₂ 2% (M12)';
+    wireType = 'ER308LSi (304) · ER316LSi (316)';
+  } else {
+    gas = 'Ar 98% + CO₂ 2% (M12)';
+    wireType = 'ER309LSi (μικτή)';
+  }
+  document.getElementById('r-gas').textContent = gas;
+
+  let note = `Σύρμα <b>Ø${dia}</b> · προτείνεται <b>${wireType}</b>. `;
+  if (state.material === 'inox') note += 'Εντάσεις -10% για inox. ';
+  if (state.material === 'mixed') note += '<b style="color:#a855f7;">Για μικτή συγκόλληση inox/carbon steel — χρησιμοποίησε ER309LSi.</b>';
+  if (t < 2) note += 'Για λεπτά τοιχώματα χρησιμοποίησε short-arc.';
+  document.getElementById('r-note').innerHTML = `<b>Σημείωση:</b> ${note}`;
+}
+
+function computeTIG(t){
+  const dia = state.consumable;
+  const rows = TIG_TABLE[dia] || [];
+  const row = rows.find(r => t <= r.tmax) || rows[rows.length-1];
+  if (!row){ setAmp('—'); return; }
+
+  let lo = row.amp[0], hi = row.amp[1];
+  if (state.material === 'inox' || state.material === 'mixed'){
+    lo = Math.round(lo*0.9);
+    hi = Math.round(hi*0.9);
+  }
+  setAmp(`${lo}–${hi}`);
+  setPolarity('DC−', 'dcn');
+  document.getElementById('r-gas').textContent = 'Ar 100% (καθαρό) · 6-10 L/min';
+  document.getElementById('r-tungsten').textContent = `WL15 (Χρυσό) Ø${dia}`;
+
+  let filler;
+  if (state.material === 'carbon')      filler = 'ER70S-2 / ER70S-6';
+  else if (state.material === 'inox')   filler = 'ER308L (304) · ER316L (316)';
+  else                                  filler = 'ER309L (μικτή inox/carbon steel)';
+  document.getElementById('r-filler').textContent = filler;
+
+  let note = `Λείανε αιχμηρό κεντράρισμα στο βολφράμιο για DC. Post-flow αερίου τουλάχιστον 5-8 sec. `;
+  if (state.material === 'mixed') note += '<b style="color:#a855f7;">Για μικτή συγκόλληση χρησιμοποίησε ER309L.</b>';
+  document.getElementById('r-note').innerHTML = `<b>Σημείωση:</b> ${note}`;
+}
+
+function setAmp(str){
+  document.getElementById('r-amp').innerHTML = `${str} <span class="metric-unit">A</span>`;
+}
+
+function setPolarity(tag, cls){
+  const el = document.getElementById('r-polarity');
+  el.textContent = tag;
+  el.className = 'pol-tag' + (cls ? ' '+cls : '');
+}
+
+/* ═══════════════════════════════════════════
+   VIEW NAV
+═══════════════════════════════════════════ */
+function showView(v){
+  document.querySelectorAll('.view').forEach(s=>s.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>{
+    b.classList.toggle('active', b.dataset.view===v);
+  });
+  document.querySelector('main').scrollTo(0,0);
+}
+
+/* ═══════════════════════════════════════════
+   CALENDAR (work diary)
+═══════════════════════════════════════════ */
+const MONTHS_GR = [
+  'Ιανουάριος','Φεβρουάριος','Μάρτιος','Απρίλιος',
+  'Μάιος','Ιούνιος','Ιούλιος','Αύγουστος',
+  'Σεπτέμβριος','Οκτώβριος','Νοέμβριος','Δεκέμβριος'
+];
+
+const calState = {
+  year: 2026,
+  month: 0,
+  selectedDate: null,
+  entries: {}
+};
+
+function loadEntries(){
+  try {
+    calState.entries = JSON.parse(localStorage.getItem('zorro_diary_v1') || '{}');
+  } catch(e) { calState.entries = {}; }
+}
+
+function saveEntriesStorage(){
+  try { localStorage.setItem('zorro_diary_v1', JSON.stringify(calState.entries)); }
+  catch(e) {}
+}
+
+function dateKey(y, m, d){
+  return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+}
+
+function setCalYear(y){
+  calState.year = y;
+  document.querySelectorAll('.year-btn').forEach(b=>{
+    b.classList.toggle('active', parseInt(b.dataset.year)===y);
+  });
+  renderCal();
+}
+
+function prevMonth(){
+  if (calState.month === 0){
+    if (calState.year > 2026){
+      calState.year--; calState.month = 11;
+      setCalYear(calState.year);
+    }
+  } else {
+    calState.month--;
+    renderCal();
+  }
+}
+
+function nextMonth(){
+  if (calState.month === 11){
+    if (calState.year < 2027){
+      calState.year++; calState.month = 0;
+      setCalYear(calState.year);
+    }
+  } else {
+    calState.month++;
+    renderCal();
+  }
+}
+
+function isCurrentDate(y, m, d){
+  const today = new Date();
+  return today.getFullYear()===y && today.getMonth()===m && today.getDate()===d;
+}
+
+function renderCal(){
+  const y = calState.year, m = calState.month;
+  document.getElementById('cal-month-label').textContent = MONTHS_GR[m] + ' ' + y;
+
+  const firstDay = new Date(y, m, 1).getDay();
+  const offset = (firstDay + 6) % 7;
+  const daysInMonth = new Date(y, m+1, 0).getDate();
+
+  let html = '';
+  for (let i = 0; i < offset; i++){
+    html += '<div class="cal-day empty"></div>';
+  }
+
+  let totOT = 0;
+
+  for (let d = 1; d <= daysInMonth; d++){
+    const key = dateKey(y, m, d);
+    const entry = calState.entries[key];
+    const hasEntry = !!entry;
+
+    // Distinguish numeric overtime vs free-text flag (weekend "Ρεπό" etc.)
+    let otNum = 0;
+    let otText = '';
+    if (hasEntry){
+      const v = entry.overtime;
+      if (typeof v === 'number') otNum = v;
+      else if (typeof v === 'string'){
+        if (/^-?\d+(?:[.,]\d+)?$/.test(v)) otNum = parseFloat(v.replace(',','.'));
+        else otText = v;
+      }
+    }
+    const hasOvertime = otNum > 0;
+    const hasTextFlag = otText.length > 0;
+
+    const isToday = isCurrentDate(y, m, d);
+    const dow = (offset + d - 1) % 7;
+    const isWeekend = dow >= 5;
+
+    const cls = ['cal-day'];
+    if (hasEntry)     cls.push('has-entry');
+    if (hasOvertime)  cls.push('has-overtime');
+    if (hasTextFlag)  cls.push('has-text-flag');
+    if (isToday)      cls.push('today');
+    if (isWeekend)    cls.push('weekend');
+
+    let hoursLabel = '';
+    if (hasOvertime) {
+      hoursLabel = `<span class="cal-h">+${otNum}</span>`;
+    } else if (hasTextFlag) {
+      // show first 3 characters, uppercase
+      const short = otText.slice(0, 3).toUpperCase();
+      hoursLabel = `<span class="cal-h cal-h-text">${short}</span>`;
+    }
+
+    html += `<div class="${cls.join(' ')}" onclick="openCalModal(${y},${m},${d})">
+      <span class="cal-d">${d}</span>${hoursLabel}
+    </div>`;
+
+    if (otNum > 0) totOT += otNum;
+  }
+
+  document.getElementById('cal-grid').innerHTML = html;
+  const otStr = totOT.toFixed(totOT%1?1:0);
+  document.getElementById('sum-overtime').innerHTML = `${otStr}<span class="sum-value-unit">ώρες</span>`;
+}
+
+function openCalModal(y, m, d){
+  calState.selectedDate = { y, m, d };
+  const key = dateKey(y, m, d);
+  const entry = calState.entries[key] || {};
+
+  // Weekend → allow free text in overtime field; weekday → numeric only
+  const dow = new Date(y, m, d).getDay();
+  const isWeekend = (dow === 0 || dow === 6);
+
+  const otInput = document.getElementById('inp-overtime');
+  const otHint  = document.getElementById('overtime-hint');
+  if (isWeekend){
+    otInput.type = 'text';
+    otInput.removeAttribute('min');
+    otInput.removeAttribute('max');
+    otInput.removeAttribute('step');
+    otInput.setAttribute('maxlength', '12');
+    otInput.setAttribute('inputmode', 'text');
+    otInput.placeholder = 'π.χ. 4, Ρεπό, Άδεια...';
+    otHint.style.display = 'block';
+  } else {
+    otInput.type = 'number';
+    otInput.setAttribute('min', '0');
+    otInput.setAttribute('max', '24');
+    otInput.setAttribute('step', '0.5');
+    otInput.setAttribute('inputmode', 'decimal');
+    otInput.removeAttribute('maxlength');
+    otInput.placeholder = '0';
+    otHint.style.display = 'none';
+  }
+
+  document.getElementById('modal-date').textContent = `${d} ${MONTHS_GR[m]} ${y}`;
+  otInput.value = (entry.overtime !== undefined && entry.overtime !== 0) ? entry.overtime : '';
+  document.getElementById('inp-notes').value = entry.notes || '';
+
+  document.getElementById('cal-modal').classList.add('open');
+}
+
+function closeCalModal(){
+  document.getElementById('cal-modal').classList.remove('open');
+}
+
+function onModalBgClick(e){
+  if (e.target.id === 'cal-modal') closeCalModal();
+}
+
+function saveEntry(){
+  const sel = calState.selectedDate; if (!sel) return;
+  const key = dateKey(sel.y, sel.m, sel.d);
+
+  const otRaw = String(document.getElementById('inp-overtime').value).trim();
+  const notes = document.getElementById('inp-notes').value.trim();
+
+  // Treat "0", "0.0", "" as empty; pure numeric strings → number; anything else → text
+  let overtime;
+  if (otRaw === '' || otRaw === '0') {
+    overtime = 0;
+  } else if (/^-?\d+(?:[.,]\d+)?$/.test(otRaw)) {
+    overtime = parseFloat(otRaw.replace(',', '.'));
+    if (overtime === 0) overtime = 0;
+  } else {
+    overtime = otRaw;  // weekend free text e.g. "Ρεπό"
+  }
+
+  const isEmpty = (overtime === 0 || overtime === '') && !notes;
+  if (isEmpty){
+    delete calState.entries[key];
+  } else {
+    calState.entries[key] = { overtime, notes };
+  }
+
+  saveEntriesStorage();
+  renderCal();
+  closeCalModal();
+}
+
+function deleteEntry(){
+  const sel = calState.selectedDate; if (!sel) return;
+  const key = dateKey(sel.y, sel.m, sel.d);
+  delete calState.entries[key];
+  saveEntriesStorage();
+  renderCal();
+  closeCalModal();
+}
+
+/* ═══════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════ */
+loadEntries();
+
+const now = new Date();
+const ny = now.getFullYear();
+calState.year  = (ny >= 2026 && ny <= 2027) ? ny : 2026;
+calState.month = (ny >= 2026 && ny <= 2027) ? now.getMonth() : 0;
+setCalYear(calState.year);
+
+rebuildChips();
+compute();
+
+// Register service worker for offline use
+if ('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  });
+}
+</script>
+
+</body>
+</html>
